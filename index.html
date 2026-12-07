@@ -292,10 +292,10 @@
             <li class="row">
               <time class="row__meta" datetime="2026-08">2026.08</time>
               <p class="row__main">
-                <span data-lang="zh"><strong>ExoMem</strong> 进入撰写阶段，转向共享基与个体残差的因子化记忆。</span>
+                <span data-lang="zh"><strong>ExoMem</strong> 进入撰写阶段，转向跨关节、双时间尺度的运动记忆。</span>
                 <span data-lang="en">
-                  <strong>ExoMem</strong> in preparation, moving to a factorized memory built from a shared
-                  basis and individual residuals.
+                  <strong>ExoMem</strong> in preparation, moving to a cross-joint, dual-timescale motor
+                  memory.
                 </span>
               </p>
             </li>
@@ -362,29 +362,30 @@
             <li class="row pub">
               <span class="row__meta pub__num">[2]</span>
               <div class="row__main">
-                <p class="pub__title">ExoMem: From Memory to Matrix Parameters</p>
+                <p class="pub__title">
+                  ExoMem: Dual-Timescale Multi-Joint Motor Memory for Lower-Limb Exoskeletons
+                </p>
                 <p class="pub__meta">
                   <span class="badge">
                     <span data-lang="zh">撰写中</span><span data-lang="en">In preparation</span>
                   </span>
                   <span class="dot" aria-hidden="true">·</span>
-                  <span data-lang="zh">第一作者 · 2026.08 – 至今</span>
-                  <span data-lang="en">First author · Aug 2026 – present</span>
+                  <span data-lang="zh">核心负责人 / 第一作者 · 2026.08 – 至今</span>
+                  <span data-lang="en">Core lead / first author · Aug 2026 – present</span>
                 </p>
                 <p class="pub__abstract" data-lang="zh">
-                  面向外骨骼机器人的双层长期运动记忆：步态周期压缩为场景 / 步态 / 意图 /
-                  响应分块向量，习惯偏差固化为原型与习惯范围，仅保留罕见残差例外；群体先验表示为共享矩阵，
-                  个体残差以 rank-4 因子经闭式外积实时写入。数据流压缩约 240×，单用户记忆恒定于 512 B – 1 KB，
-                  读写延迟 0.07 – 0.16 ms。
+                  将持久化的跨关节长期记忆（LTM）与易失性的跨步延迟相平面短期记忆（STM）解耦；
+                  以跨关节 SVD 协同子空间与 int8/int4 混合量化，把单用户 3-DoF 记忆压缩至 13 B NVM；
+                  仅 1,227 参数的冻结 MLP 取代群体先验与手工门控，在步末以 RLS 闭式更新完成，无需反向传播。
+                  32 人、54 折因果 LOSO 上地形切换 RMSE 10.66°（p = 1.39×10⁻⁵），读写耗时 0.086 / 0.693 ms。
                 </p>
                 <p class="pub__abstract" data-lang="en">
-                  A dual-layer long-term motion memory for exoskeleton robots: gait cycles are compressed
-                  into scene / gait / intent / response block vectors, habitual deviations consolidate
-                  into prototypes with habit ranges, and only rare residual exceptions are retained.
-                  Fleet-wide priors are expressed as shared matrices, while individual residuals are written
-                  in real time as rank-4 factors via closed-form outer products. The raw stream is
-                  compressed by approximately 240×, at a constant 512 B – 1 KB per user with 0.07 – 0.16 ms
-                  read/write latency.
+                  Cross-joint long-term memory (LTM) is decoupled from a volatile, stride-delayed phase-plane
+                  short-term memory (STM). A cross-joint SVD subspace with int8/int4 mixed quantization
+                  compresses per-user 3-DoF memory to 13 B of NVM, and a 1,227-parameter frozen MLP replaces
+                  the population prior and hand-crafted gating, updated in closed form by RLS at each step end
+                  without backpropagation. Across 32 subjects and 54-fold causal LOSO, terrain-switch RMSE
+                  reaches 10.66° (p = 1.39×10⁻⁵) at 0.086 / 0.693 ms.
                 </p>
               </div>
             </li>
@@ -424,6 +425,17 @@
         </div>
         <div class="section__body">
           <ul class="list">
+            <li class="row entry">
+              <span class="row__meta">2026.11 –</span>
+              <div class="row__main">
+                <h3 class="entry__title">ScaleLab</h3>
+                <p class="entry__role">
+                  <span data-lang="zh">科研实习生 — 很荣幸通过了初筛，目前在组内做科研实习。</span>
+                  <span data-lang="en">Research Intern — glad to have passed the initial screening; currently interning with the group.</span>
+                </p>
+              </div>
+            </li>
+
             <li class="row entry">
               <span class="row__meta">2026.09–10</span>
               <div class="row__main">
@@ -490,6 +502,34 @@
               <div class="row__main">
                 <div class="repo__head">
                   <h3 class="repo__name">
+                    <span>VGA: Vision-Gait-Action Model</span>
+                  </h3>
+                  <div class="repo__side">
+                    <p class="repo__tags">
+                      <span class="tag" data-lang="zh">科研项目</span><span class="tag" data-lang="en">Research project</span>
+                      <span class="tag" data-lang="zh">世界模型</span><span class="tag" data-lang="en">World model</span>
+                    </p>
+                  </div>
+                </div>
+                <p class="repo__desc" data-lang="zh">
+                  基于 Qwen3.5-0.8B，结合 LoRA 与可微的人–外骨骼世界模型 HE-CWM，融合 IMU、步态相位与 RGB-D 输入，
+                  理解地形与地面语义，输出 16 步动作块并做 100 Hz 闭环控制；跨被试 Acc 0.889 / Macro-F1 0.852，
+                  环境表面 0.739 / 0.636；同时交付双频推理 SDK（5–10 Hz 慢环 + 100 Hz 快环）。
+                </p>
+                <p class="repo__desc" data-lang="en">
+                  Built on Qwen3.5-0.8B with LoRA and HE-CWM, a differentiable human–exoskeleton world model,
+                  fusing IMU, gait phase and RGB-D inputs for terrain and surface semantics, 16-step action
+                  chunks and 100 Hz closed-loop control; Acc 0.889 / Macro-F1 0.852 cross-subject and
+                  0.739 / 0.636 on env surface, with a dual-rate inference SDK (5–10 Hz slow / 100 Hz fast loops).
+                </p>
+              </div>
+            </li>
+
+            <li class="row repo">
+              <span class="row__meta">02</span>
+              <div class="row__main">
+                <div class="repo__head">
+                  <h3 class="repo__name">
                     <a href="https://github.com/dingkaihu63/dsh-robotic-harness" target="_blank" rel="noopener noreferrer">dsh-robotic-harness</a>
                   </h3>
                   <div class="repo__side">
@@ -516,7 +556,7 @@
             </li>
 
             <li class="row repo">
-              <span class="row__meta">02</span>
+              <span class="row__meta">03</span>
               <div class="row__main">
                 <div class="repo__head">
                   <h3 class="repo__name">
@@ -545,7 +585,7 @@
             </li>
 
             <li class="row repo">
-              <span class="row__meta">03</span>
+              <span class="row__meta">04</span>
               <div class="row__main">
                 <div class="repo__head">
                   <h3 class="repo__name">
@@ -574,7 +614,7 @@
             </li>
 
             <li class="row repo">
-              <span class="row__meta">04</span>
+              <span class="row__meta">05</span>
               <div class="row__main">
                 <div class="repo__head">
                   <h3 class="repo__name">
@@ -603,7 +643,7 @@
             </li>
 
             <li class="row repo">
-              <span class="row__meta">05</span>
+              <span class="row__meta">06</span>
               <div class="row__main">
                 <div class="repo__head">
                   <h3 class="repo__name">
